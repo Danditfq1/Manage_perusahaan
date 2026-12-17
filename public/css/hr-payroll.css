@@ -1,0 +1,156 @@
+.hr-payroll-panel {
+    margin-bottom: 1.25rem;
+}
+
+.hr-payroll-actions,
+.hr-payroll-form,
+.hr-dialog-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.hr-dialog-heading {
+    justify-content: space-between;
+}
+
+.hr-payroll-form {
+    padding: 1rem 1.5rem;
+    align-items: end;
+}
+
+.hr-payroll-form label,
+.hr-dialog label {
+    display: grid;
+    gap: .35rem;
+}
+
+.hr-payroll-form p,
+.hr-dialog-heading h2 {
+    margin: 0;
+}
+
+.hr-payroll-note,
+.hr-slip-notice {
+    margin: 1rem 1.5rem;
+}
+
+.hr-calendar-wrap {
+    overflow: auto;
+    padding: 0 1rem 1rem;
+}
+
+.hr-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(85px, 1fr));
+    gap: .4rem;
+}
+
+.hr-calendar-weekday {
+    text-align: center;
+    padding: .4rem;
+    font-weight: 700;
+}
+
+.hr-calendar-day,
+.hr-calendar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: .2rem;
+    min-height: 80px;
+    padding: .55rem;
+    border: 1px solid #d7e3e6;
+    border-radius: .7rem;
+    color: #233650;
+    background: rgba(255, 255, 255, .55);
+    font: inherit;
+    text-align: left;
+}
+
+.hr-calendar-day:enabled {
+    cursor: pointer;
+}
+
+.hr-calendar-day:enabled:hover {
+    border-color: #087366;
+}
+
+.hr-calendar-day:disabled:not(.is-paid),
+.hr-calendar-empty {
+    opacity: .48;
+}
+
+.hr-calendar-day.is-unpaid {
+    color: #8f2b24;
+    background: #fbedeb;
+}
+
+.hr-calendar-day.is-paid {
+    color: #11614b;
+    background: #e0f3e9;
+}
+
+.hr-payroll-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: .85rem;
+    margin: 0 1.5rem;
+    padding: 1rem;
+    border-radius: .9rem;
+    background: #e4f2ee;
+}
+
+.hr-payroll-totals dd {
+    margin: .25rem 0 0;
+    font-weight: 750;
+}
+
+.hr-dialog {
+    max-width: min(30rem, calc(100vw - 2rem));
+    padding: 1.4rem;
+    border: 1px solid #d7e3e6;
+    border-radius: 1.25rem;
+    color: #233650;
+    background: #f6fbfc;
+    box-shadow: 0 20px 80px #13263f42;
+}
+
+.hr-dialog::backdrop {
+    background: #172b4852;
+    backdrop-filter: blur(5px);
+}
+
+.hr-dialog > form,
+.hr-dialog > .hr-payroll-actions {
+    margin-top: 1rem;
+}
+
+.hr-dialog > form {
+    display: grid;
+    gap: .85rem;
+}
+
+
+.hr-employee-meta {
+    display: block;
+    margin-top: .25rem;
+    max-width: 28ch;
+    overflow-wrap: anywhere;
+    color: var(--ink-soft);
+}
+
+.hr-employee-dialog {
+    width: min(42rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+.hr-employee-actions {
+    justify-content: flex-end;
+    padding-top: .8rem;
+    border-top: 1px solid #d7e3e6;
+}
