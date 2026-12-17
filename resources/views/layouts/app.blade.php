@@ -111,6 +111,6 @@
         @endif
         @yield('content')
     </main>
-    <footer class="site-footer">Serajaya · Sistem internal jasa washing jeans</footer>
+    <footer class="site-footer">Serajaya Sistem 2026</footer>
 </body>
 </html>

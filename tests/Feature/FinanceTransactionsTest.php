@@ -68,7 +68,7 @@ class FinanceTransactionsTest extends TestCase
             ->assertOk()
             ->assertSee('Rp 110.000')
             ->assertSee('Rp -40.000')
-            ->assertSee('Rumah');
+            ->assertSee('Pengeluaran rumah');
     }
 
     public function test_opening_balance_updates_balance_without_counting_as_income(): void
@@ -367,12 +367,20 @@ class FinanceTransactionsTest extends TestCase
         foreach ($expenseTotals as $scope => [$current, $previous]) {
             $response = $this->get(route('finance.index', ['period' => '2026-10', 'scope' => $scope]))
                 ->assertOk()
-                ->assertSee('Dashboard keuangan')
+                ->assertSee('Ringkasan keuangan')
                 ->assertSee('Oktober 2026 dibanding September 2026')
+                ->assertSee('finance-metrics-grid', false)
+                ->assertSee('Uang tunai')
+                ->assertSee('Pengeluaran perusahaan')
+                ->assertSee('dashboard-scope', false)
+                ->assertSee('Semua pengeluaran')
+                ->assertSee('Pengeluaran rumah')
+                ->assertSee('Pengeluaran perusahaan')
                 ->assertDontSee('Catat transaksi')
                 ->assertDontSee('Lihat riwayat');
 
             $trends = $response->viewData('trends');
+            $this->assertSame($scope, $response->viewData('scope'));
             $this->assertSame([300, 100], [$trends[0]['current'], $trends[0]['previous']]);
             $this->assertSame([$current, $previous], [$trends[1]['current'], $trends[1]['previous']]);
         }
@@ -557,6 +565,12 @@ class FinanceTransactionsTest extends TestCase
         $response = $this->actingAs($finance)
             ->get(route('finance.index', ['year' => 2025, 'period' => '2025-01', 'scope' => 'household']))
             ->assertOk()
+            ->assertSee('Grafik batang perbandingan pemasukan dan pengeluaran setiap bulan tahun 2025')
+            ->assertDontSee('Lihat tabel')
+            ->assertSee('Tampilkan atau sembunyikan rincian tahunan')
+            ->assertSee('Januari: pemasukan Rp 500.000, pengeluaran Rp 150.000')
+            ->assertSee('finance-chart-bar-income', false)
+            ->assertSee('finance-chart-bar-expense', false)
             ->assertSeeInOrder(['Rekap tahunan', 'Januari', 'Februari', 'Desember', 'Total 2025']);
 
         $report = $response->viewData('yearlyTotals');
